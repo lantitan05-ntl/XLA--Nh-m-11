@@ -24,9 +24,19 @@
 
     <br><br>
 
-    <canvas id="canvas"></canvas>
+    <!-- Thông tin so sánh dung lượng -->
+    <div id="sizeInfo" class="info-box" style="display:none;">
+        <h3>📊 Kết quả nén ảnh</h3>
+        <p><strong>Dung lượng gốc:</strong> <span id="originalSize"></span></p>
+        <p><strong>Dung lượng sau nén:</strong> <span id="compressedSize"></span></p>
+        <p><strong>Tỷ lệ giảm:</strong> <span id="reduction"></span></p>
+    </div>
 
     <br>
+
+    <canvas id="canvas"></canvas>
+
+    <br><br>
 
     <a id="download" style="display:none">Tải ảnh đã nén</a>
 </div>

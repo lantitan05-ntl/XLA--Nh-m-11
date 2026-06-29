@@ -15,6 +15,8 @@ function compressImage() {
         return;
     }
 
+    const originalSize = file.size;
+
     const reader = new FileReader();
 
     reader.onload = function(e) {
@@ -31,22 +33,47 @@ function compressImage() {
 
             ctx.drawImage(img, 0, 0);
 
-            const compressed = canvas.toDataURL(
+            const compressedData = canvas.toDataURL(
                 "image/jpeg",
                 quality.value / 100
             );
 
+            // Tính dung lượng ảnh sau nén
+            const compressedSize =
+                Math.round((compressedData.length * 3) / 4);
+
+            // Tính phần trăm giảm
+            const reduction =
+                (
+                    ((originalSize - compressedSize) /
+                        originalSize) * 100
+                ).toFixed(2);
+
+            // Hiển thị thông tin
+            document.getElementById("originalSize").innerText =
+                (originalSize / 1024).toFixed(2) + " KB";
+
+            document.getElementById("compressedSize").innerText =
+                (compressedSize / 1024).toFixed(2) + " KB";
+
+            document.getElementById("reduction").innerText =
+                reduction + "%";
+
+            document.getElementById("sizeInfo").style.display =
+                "block";
+
+            // Link tải ảnh
             const download =
                 document.getElementById("download");
 
-            download.href = compressed;
+            download.href = compressedData;
             download.download = "compressed.jpg";
-            download.innerText = "Tải ảnh đã nén";
+            download.innerText = "📥 Tải Ảnh Đã Nén";
             download.style.display = "inline-block";
-        }
+        };
 
         img.src = e.target.result;
-    }
+    };
 
     reader.readAsDataURL(file);
 }
