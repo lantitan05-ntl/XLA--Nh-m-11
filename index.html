@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nén Ảnh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Công Cụ Nén Ảnh</h1>
+
+    <input type="file" id="upload" accept="image/*">
+
+    <br><br>
+
+    <label>Chất lượng ảnh:</label>
+    <input type="range" id="quality" min="10" max="100" value="70">
+    <span id="value">70%</span>
+
+    <br><br>
+
+    <button onclick="compressImage()">Nén Ảnh</button>
+
+    <br><br>
+
+    <canvas id="canvas"></canvas>
+
+    <br>
+
+    <a id="download" style="display:none">Tải ảnh đã nén</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
